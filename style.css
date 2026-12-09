@@ -1,26 +1,30 @@
 :root {
-  --bg: #040b24;
-  --cyan: #00e5ff;
-  --blue: #1a8cff;
+  --bg: #050d26;
+  --cyan: #3cc9e0;
+  --cyan-rgb: 60, 201, 224;
+  --blue: #2b7fe0;
+  --gold: #f2b84b;
   --ink: #ffffff;
   --muted: #a9b8d6;
-  --line: rgba(0, 229, 255, 0.2);
+  --line: rgba(255, 255, 255, 0.1);
   --glass: rgba(255, 255, 255, 0.05);
-  --header-bg: rgba(4, 11, 36, 0.78);
-  --menu-bg: rgba(4, 11, 36, 0.96);
+  --header-bg: rgba(5, 13, 38, 0.78);
+  --menu-bg: rgba(5, 13, 38, 0.96);
   --dialog-bg: #0b1534;
   --field: rgba(255, 255, 255, 0.06);
-  --glow-a: rgba(26, 140, 255, 0.28);
-  --glow-b: rgba(0, 229, 255, 0.14);
+  --glow-a: rgba(43, 127, 224, 0.2);
+  --glow-b: rgba(242, 184, 75, 0.06);
   --ok: #3ddc97;
   --err: #ff7a7a;
   --shine-a: #ffffff;
-  --shine-b: #00e5ff;
+  --shine-b: #3cc9e0;
 }
 
 :root[data-theme="light"] {
   --bg: #f3f7fd;
   --cyan: #0b73c9;
+  --cyan-rgb: 11, 115, 201;
+  --gold: #9a6412;
   --blue: #0a4fb0;
   --ink: #0b1634;
   --muted: #4b5b7a;
@@ -31,7 +35,7 @@
   --dialog-bg: #ffffff;
   --field: #ffffff;
   --glow-a: rgba(26, 140, 255, 0.18);
-  --glow-b: rgba(0, 229, 255, 0.12);
+  --glow-b: rgba(var(--cyan-rgb), 0.12);
   --ok: #0f8a5a;
   --err: #c53030;
   --shine-a: #0b1634;
@@ -99,7 +103,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   color: #03102e;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25)
 }
 .btn::after {
   content: "";
@@ -108,7 +112,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   left: -80%;
   width: 50%;
   height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
   transform: skewX(-20deg);
   animation: sweep 3.5s ease-in-out infinite;
 }
@@ -126,30 +130,21 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .hero { position: relative; overflow: hidden; padding: 4.5rem 0 5rem; }
 .hero-inner { position: relative; z-index: 1; }
 
-.ring {
-  position: absolute;
-  top: 1rem;
-  right: -9rem;
-  width: 28rem;
-  height: 15rem;
-  border: 6px solid transparent;
-  border-top-color: var(--cyan);
-  border-left-color: var(--blue);
-  border-radius: 50%;
-  transform: rotate(-18deg);
-  filter: drop-shadow(0 0 18px var(--cyan));
-  opacity: 0.5;
-}
-
-.greeting { color: var(--cyan); font-weight: 600; }
+.greeting {
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;}
 
 .hero h1 {
-  font-size: clamp(2.5rem, 11vw, 5rem);
+  font-size: clamp(1.9rem, 8vw, 3.6rem);
   font-weight: 800;
-  line-height: 1.04;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   margin: 0.3rem 0 0.8rem;
+  white-space: nowrap;
 }
+
 .shine {
   background: linear-gradient(100deg, var(--shine-a) 20%, var(--shine-b) 45%, var(--shine-a) 70%);
   background-size: 200% auto;
@@ -176,7 +171,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   letter-spacing: -0.02em;
   margin-bottom: 0.6rem;
 }
-.title span { color: var(--cyan); text-shadow: 0 0 18px rgba(0, 229, 255, 0.5); }
+.title span { color: var(--gold)}
 .lead { color: var(--muted); max-width: 36rem; margin-bottom: 2.2rem; }
 
 .grid { display: grid; gap: 1.5rem; }
@@ -197,8 +192,9 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--cyan);
-  box-shadow: 0 0 28px rgba(0, 229, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
+
 .card .body { padding: 1.4rem; }
 .card h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
 .card p { color: var(--muted); font-size: 0.97rem; }
@@ -264,9 +260,9 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   border: 1px solid var(--line);
   border-radius: 1.2rem;
   background:
-    radial-gradient(30rem 14rem at 50% 0%, rgba(0, 229, 255, 0.18), transparent 70%),
+    radial-gradient(30rem 14rem at 50% 0%, rgba(var(--cyan-rgb), 0.18), transparent 70%),
     var(--glass);
-  box-shadow: 0 0 40px rgba(26, 140, 255, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
 .cta .lead { margin-left: auto; margin-right: auto; }
 
@@ -278,7 +274,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   color: var(--muted);
 }
 .foot-brand { font-family: "Montserrat", sans-serif; font-weight: 800; color: var(--ink); font-size: 1.15rem; }
-.online { color: var(--cyan); font-style: italic; }
+.online { color: var(--cyan)}
 .copy { font-size: 0.85rem; margin-top: 0.6rem; }
 
 /* Scroll reveal */
@@ -311,7 +307,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   background: var(--glass);
   font-size: 0.92rem;
 }
-.skills li:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0, 229, 255, 0.3); }
+.skills li:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(var(--cyan-rgb), 0.3); }
 
 /* Profile photo */
 .about-grid { display: grid; gap: 2rem; align-items: center; }
@@ -328,7 +324,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   object-position: center top;
   border-radius: 50%;
   border: 3px solid var(--cyan);
-  box-shadow: 0 0 30px rgba(0, 229, 255, 0.45), 0 0 0 10px rgba(0, 229, 255, 0.08);
+  box-shadow: 0 0 30px rgba(var(--cyan-rgb), 0.45), 0 0 0 10px rgba(var(--cyan-rgb), 0.08);
 }
 
 /* Floating WhatsApp button */
@@ -370,7 +366,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 }
 .faq details[open] {
   border-color: var(--cyan);
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.18);
+  box-shadow: 0 0 20px rgba(var(--cyan-rgb), 0.18);
 }
 .faq summary {
   cursor: pointer;
@@ -444,7 +440,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 /* Active link */
 .nav-link.active {
   color: var(--cyan);
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  text-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.6);
 }
 .mobile-menu a.active { color: var(--cyan); }
 
@@ -471,7 +467,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .enquiry textarea:focus {
   outline: none;
   border-color: var(--cyan);
-  box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 14px rgba(var(--cyan-rgb), 0.3);
 }
 .enquiry .btn { width: 100%; cursor: pointer; font-size: 1rem; }
 
@@ -503,7 +499,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   background: var(--dialog-bg);
   border: 1px solid var(--cyan);
   border-radius: 1rem;
-  box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 40px rgba(var(--cyan-rgb), 0.3);
 }
 .dialog::backdrop { background: rgba(2, 6, 20, 0.8); backdrop-filter: blur(4px); }
 .dialog h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
@@ -553,7 +549,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   background: var(--menu-bg);
   border: 1px solid var(--cyan);
   border-radius: 50%;
-  box-shadow: 0 0 16px rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 16px rgba(var(--cyan-rgb), 0.3);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -591,7 +587,7 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
   height: 3rem;
   border-radius: 0.9rem;
   color: var(--cyan);
-  background: rgba(0, 229, 255, 0.08);
+  background: rgba(var(--cyan-rgb), 0.08);
   border: 1px solid var(--line);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
@@ -606,8 +602,8 @@ a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 }
 .why:hover .why-icon {
   transform: translateY(-3px) rotate(-6deg);
-  background: rgba(0, 229, 255, 0.16);
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.45);
+  background: rgba(var(--cyan-rgb), 0.16);
+  box-shadow: 0 0 20px rgba(var(--cyan-rgb), 0.45);
 }
 
 .why-cta {
@@ -682,7 +678,7 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
 .socials a:hover {
   transform: translateY(-3px);
   border-color: var(--cyan);
-  box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 18px rgba(var(--cyan-rgb), 0.4);
 }
 .socials svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
 
@@ -754,7 +750,7 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   font-family: "Montserrat", sans-serif;
   font-size: 1.25rem;
   margin: 2rem 0 0.6rem;
-  color: var(--cyan);
+  color: var(--ink);
 }
 .prose p, .prose li { color: var(--muted); margin-bottom: 0.8rem; }
 .prose strong { color: var(--ink); }
@@ -779,12 +775,11 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   animation: blink 1s step-end infinite;
 }
 /* Reserve two lines on phones so the page doesn't jump while typing */
-@media (max-width: 40rem) { .role { min-height: 2.8em; } }
+@media (max-width: 40rem) { .role { min-height: 1.5em; } }
 @media (prefers-reduced-motion: reduce) { #typed-b::after { animation: none; } }
 
 @keyframes blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  #typed::after { animation: none; }
 }
 
 /* Footer logo */
@@ -829,7 +824,7 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
 
 /* Calmer hero spacing */
 .hero { padding: 4rem 0 4.5rem; }
-.hero .role { margin-top: 0.4rem; }
+.hero .role { margin-top: 0.4rem; font-size: 1.05rem; }
 .hero .intro { margin-top: 1rem; }
 .hero .actions { margin-top: 2rem; }
 
@@ -887,7 +882,6 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
 }
 .or::before,
 .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
 .enquiry textarea {
   min-height: 5.5rem;
   resize: none;
@@ -919,41 +913,6 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
 .brand img.logo-dark,
 .foot-brand img.logo-dark {
   mix-blend-mode: screen;
-}
-
-/* Hero ring: smaller and calmer on phones so it never competes with the text */
-@media (max-width: 46rem) {
-  .ring {
-    width: 15rem;
-    height: 8.5rem;
-    top: -0.5rem;
-    right: -6.5rem;
-    border-width: 4px;
-    opacity: 0.28;
-    filter: drop-shadow(0 0 10px var(--cyan));
-  }
-}
-
-@media (max-width: 30rem) {
-  .ring {
-    width: 12rem;
-    height: 7rem;
-    right: -5.5rem;
-    opacity: 0.22;
-  }
-}
-
-/* Hero ring on tablets (about 740px to 900px wide): keep it clear of the name */
-@media (min-width: 46.01rem) and (max-width: 56rem) {
-  .ring {
-    width: 17rem;
-    height: 9.5rem;
-    top: -1rem;
-    right: -9.5rem;
-    border-width: 4px;
-    opacity: 0.3;
-    filter: drop-shadow(0 0 12px var(--cyan));
-  }
 }
 
 /* Testimonials */
@@ -988,10 +947,88 @@ body { transition: background-color 0.3s ease, color 0.3s ease; }
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--cyan);
-  background: rgba(0, 229, 255, 0.08);
+  background: rgba(var(--cyan-rgb), 0.08);
   border: 1px solid var(--cyan);
-  box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
+  box-shadow: 0 0 14px rgba(var(--cyan-rgb), 0.3);
 }
 .who { display: flex; flex-direction: column; line-height: 1.4; font-size: 0.9rem; color: var(--muted); }
 .who strong { color: var(--ink); font-size: 1rem; }
 .who a { color: var(--cyan); }
+
+/* Service icons */
+.svc-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 1rem;
+  color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.1);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.svc-icon svg {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svc-icon .accent { stroke: var(--gold); }
+
+/* Featured testimonial */
+.quote {
+  border-left: 4px solid var(--gold);
+}
+.quote-mark {
+  color: var(--gold);
+  font-size: 5.5rem;
+  opacity: 0.55;
+}
+.quote blockquote p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+.avatar {
+  color: var(--gold);
+  background: var(--glass);
+  border-color: var(--gold);
+  box-shadow: none;
+}
+.who a { color: var(--gold); }
+
+/* Hero: more room on larger screens */
+@media (min-width: 46rem) {
+  .hero { padding: 6rem 0 7rem; }
+  .badge { margin-bottom: 1.8rem; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin: 1.6rem 0 1.2rem;
+  }
+  .hero .intro { font-size: 1.15rem; max-width: 38rem; }
+  .hero .actions { margin-top: 2.4rem; }
+}
+
+/* Logo mark reads as the "BM" in the name */
+.brand, .foot-brand { gap: 0.35rem; }
+
+/* Typed role: always one line */
+.hero .role {
+  font-size: clamp(0.8rem, 4vw, 1.05rem);
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (min-width: 46rem) {
+  .hero .role { font-size: 1.25rem; }
+}
+
+/* Why-work-with-me icons: gold detail, no glow */
+.why-icon svg .accent { stroke: var(--gold); }
+.why:hover .why-icon {
+  box-shadow: none;
+  background: rgba(var(--cyan-rgb), 0.14);
+}
