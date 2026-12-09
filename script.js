@@ -158,34 +158,35 @@ if (emailForm) {
 // Project details panel
 var projects = {
   juma: {
-    tag: "Live project",
-    title: "Juma M. Wekesa: author and speaker website",
-    desc: "A single-page website that presents an author, public speaker and youth mentor.",
-    role: ["Frontend Development", "Website Optimisation", "Website Deployment", "And More..."],
-    features: ["Books section", "Speaking engagements", "Mentorship profile", "Mobile-friendly layout"],
-    tools: ["HTML", "CSS", "JavaScript"],
-    link: { text: "Visit the website", href: "https://jumawekesa.netlify.app" }
-  },
-  salon: {
-    tag: "Concept project",
-    title: "Blush & Braids Studio: salon website",
-    desc: "A sample website for a braiding studio, designed so it can be customised for any service business.",
-    role: ["Website Design", "Frontend Development", "Image Gallery Design", "Service & Pricing Presentation", "Booking Form Implementation", "And More..."],
-    features: ["Services and prices", "Hairstyle gallery", "Booking and contact section", "Mobile-friendly layout"],
-    tools: ["HTML", "CSS", "JavaScript"],
-    link: { text: "Request a demo", href: waLink(WA_MESSAGES.demo) }
-  },
-  sourced: {
-    tag: "Personal project",
-    title: "Sourced by B: product sourcing website",
-    desc: "My own side-business website where customers browse products by category or send a custom request.",
-    role: ["Website Design", "Frontend Development", "Website Content Organisation", "WhatsApp Integration", "And More..."],
-    features: ["Product categories", "Custom request form that opens in WhatsApp", "How it works steps", "Mobile-friendly layout"],
-    tools: ["HTML", "CSS", "JavaScript"],
-    link: { text: "Visit the website", href: "https://busiejoy.github.io/sourced-by-b/" }
-  }
-};
+  tag: "Live project",
+  title: "Juma M. Wekesa: author and speaker website",
+  desc: "A single-page website that brings an author's books, speaking engagements and youth mentorship work together in one place.",
+  role: ["Frontend Development", "Image and Speed Optimisation", "Basic SEO Setup", "Website Deployment"],
+  features: ["Books section", "Speaking engagements", "Mentorship profile", "Mobile-friendly layout"],
+  tools: ["HTML", "CSS", "JavaScript"],
+  link: { text: "Visit the website", href: "https://jumawekesa.netlify.app" }
+},
 
+salon: {
+  tag: "Concept project",
+  title: "Blush & Braids Studio: salon website",
+  desc: "A sample website for a braiding studio, showing how a service business can display its prices, show its work in a gallery and take bookings online.",
+  role: ["Website Design", "Frontend Development", "Image Gallery Design", "Service & Pricing Presentation", "Booking Form Implementation"],
+  features: ["Services and prices", "Hairstyle gallery", "Booking and contact section"],
+  tools: ["HTML", "CSS", "JavaScript"],
+  link: { text: "Request a demo", href: waLink(WA_MESSAGES.demo) }
+},
+  
+  sourced: {
+  tag: "Personal project",
+  title: "Sourced by B: product sourcing website",
+  desc: "The website for my own side business, where customers browse products by category or send a custom request that opens straight in WhatsApp.",
+  role: ["Website Design", "Frontend Development", "Website Content Organisation", "WhatsApp Integration"],
+  features: ["Product categories", "Custom request form that opens in WhatsApp", "How it works steps"],
+  tools: ["HTML", "CSS", "JavaScript"],
+  link: { text: "Visit the website", href: "https://busiejoy.github.io/sourced-by-b/" }
+}
+}
 var dialog = document.getElementById("project-dialog");
 
 function fillList(id, items) {
